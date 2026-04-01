@@ -11,6 +11,7 @@ import {
 import { cn } from './lib/utils';
 import { Task, TabType, TaskStatus, TaskCategory, DSAQuestion } from './types';
 import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { SyncClerkProfile } from './components/SyncClerkProfile';
 import { useWorkspaceApi } from './hooks/useWorkspaceApi';
 
@@ -613,8 +614,8 @@ export default function App() {
                       <h3 className="text-sm font-bold tracking-tight">{note.title}</h3>
                       <button type="button" onClick={() => void removeSystemNote(note.id)} className="text-[var(--text-muted)] hover:text-red-500 transition-colors"><Trash2 size={14} /></button>
                     </div>
-                    <div className="prose dark:prose-invert prose-xs max-w-none text-[var(--text-muted)] text-[12px] leading-relaxed flex-1">
-                      <Markdown>{note.content}</Markdown>
+                    <div className="prose dark:prose-invert prose-sm max-w-none flex-1">
+                      <Markdown remarkPlugins={[remarkGfm]}>{note.content}</Markdown>
                     </div>
                     {note.images && note.images.length > 0 && (
                       <div className="grid grid-cols-2 gap-2 mt-4">
@@ -721,13 +722,13 @@ export default function App() {
                             <button className="p-2 rounded-md hover:bg-black/5 dark:hover:bg-white/5 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-all"><Download size={14} /></button>
                           </div>
                         </div>
-                        <div className="prose dark:prose-invert prose-sm max-w-none text-[var(--text-primary)] opacity-80 leading-relaxed custom-scrollbar overflow-y-auto flex-1 min-w-0 w-full">
+                        <div className="prose dark:prose-invert prose-sm max-w-none custom-scrollbar overflow-y-auto flex-1 min-w-0 w-full">
                           {selectedPage.type === 'code' ? (
                             <div className="code-block w-full min-w-0 rounded-xl overflow-hidden shadow-inner flex flex-col relative bg-[#272822] dark:bg-[#1e1e1e]">
                               <pre className="p-5 font-mono text-[13px] leading-relaxed custom-scrollbar overflow-x-auto text-[#f8f8f2] flex-1 min-w-0">{selectedPage.content}</pre>
                             </div>
                           ) : (
-                            <Markdown>{selectedPage.content}</Markdown>
+                            <Markdown remarkPlugins={[remarkGfm]}>{selectedPage.content}</Markdown>
                           )}
                         </div>
                       </BentoCard>
